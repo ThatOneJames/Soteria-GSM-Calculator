@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Soteria GSM Rates</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><text y=%2213%22 font-size=%2214%22>%E2%82%B1</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+<header class="app-header">
+  <h1>Soteria GSM Rates</h1>
+</header>
+
+<main class="layout">
+  <section class="form-panel" aria-label="Rate inputs">
+    <form id="rate-form">
+      <div class="field">
+        <label for="sumInsured">Sum Insured (₱)</label>
+        <input type="number" id="sumInsured" name="sumInsured" min="0" step="1" placeholder="550000" required />
+      </div>
+
+      <div class="field">
+        <label for="vehicleClass">Vehicle Class</label>
+        <select id="vehicleClass" name="vehicleClass" required>
+          <option value="" disabled selected>Select vehicle class</option>
+          <option value="PC">Private Car</option>
+          <option value="EV">Hybrid / Electric Vehicle</option>
+          <option value="CV">Commercial Vehicle</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="bodyType">Body Type</label>
+        <select id="bodyType" name="bodyType" required>
+          <option value="" disabled selected>Select body type</option>
+          <option value="SEDAN">Sedan</option>
+          <option value="SUV">SUV</option>
+          <option value="PICK UP">Pick Up</option>
+          <option value="VAN">Van</option>
+          <option value="COMPACT SUV">Compact SUV</option>
+          <option value="UV">UV</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="topUpCommission">Top-up / Commission (₱)</label>
+        <input type="number" id="topUpCommission" name="topUpCommission" min="0" step="1" placeholder="6000" required />
+      </div>
+
+      <button type="submit" class="calculate-btn">Calculate Premium</button>
+    </form>
+  </section>
+
+  <section class="breakdown-panel" aria-label="Premium breakdown">
+    <h2>Premium Breakdown</h2>
+
+    <div class="breakdown-row deductible-row">
+      <dt>Deductible</dt>
+      <dd id="out-deductible">₱0.00</dd>
+    </div>
+
+    <dl class="breakdown-list">
+      <div class="breakdown-row">
+        <dt>Own Damage / Theft</dt>
+        <dd id="out-odTheft">₱0.00</dd>
+      </div>
+      <div class="breakdown-row">
+        <dt>Third-Party Bodily Injury</dt>
+        <dd id="out-tpBodily">₱0.00</dd>
+      </div>
+      <div class="breakdown-row">
+        <dt>Third-Party Property Damage</dt>
+        <dd id="out-tpProperty">₱0.00</dd>
+      </div>
+      <div class="breakdown-row">
+        <dt>Personal Accident</dt>
+        <dd id="out-personalAccident">₱0.00</dd>
+      </div>
+    </dl>
+
+    <hr class="divider" />
+
+    <dl class="breakdown-list">
+      <div class="breakdown-row">
+        <dt>Basic Premium</dt>
+        <dd id="out-basicPremium">₱0.00</dd>
+      </div>
+      <div class="breakdown-row">
+        <dt>Documentary Stamps (12.5%)</dt>
+        <dd id="out-docStamps">₱0.00</dd>
+      </div>
+      <div class="breakdown-row">
+        <dt>VAT (12%)</dt>
+        <dd id="out-vat">₱0.00</dd>
+      </div>
+      <div class="breakdown-row">
+        <dt>Local Government Tax (0.48%)</dt>
+        <dd id="out-lgt">₱0.00</dd>
+      </div>
+      <div class="breakdown-row">
+        <dt>Road Side Assistance</dt>
+        <dd id="out-rsa">₱0.00</dd>
+      </div>
+    </dl>
+
+    <hr class="divider" />
+
+    <div class="breakdown-row gross-row">
+      <dt>Gross Premium</dt>
+      <dd id="out-grossPremium">₱0.00</dd>
+    </div>
+
+    <a class="create-proposal-btn" href="https://www.soteriainsurance.net/login" target="_blank" rel="noopener noreferrer">
+      <svg class="proposal-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2.5h7.5L19 7v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 2.5V7a1 1 0 0 0 1 1h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12.5h6M9 15.5h6M9 9.5h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>Create Proposal</span>
+    </a>
+
+    <p id="form-error" class="form-error" hidden></p>
+  </section>
+</main>
+
+<script src="js/script.js"></script>
+</body>
+</html>
