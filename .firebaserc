@@ -1,5 +1,8 @@
 {
   "projects": {
-    "default": "soteria-gsm-calculator"
-  }
+    "default": "soteria-gsm-cal",
+    "main": "soteria-gsm-cal"
+  },
+  "targets": {},
+  "etags": {}
 }
